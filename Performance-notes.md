@@ -1,5 +1,4 @@
 ```
-- look at making ResolveNameNameHelper (and maybe some StringOrRcNode's) not need allocated String?
 - is there a way to avoid the memory-moving costs of the Node/Symbol/Type Rc-wrapping? Per https://github.com/kvark/copyless/issues/22, if Box::new() allocates directly on the heap (but Rc::new() doesn't?) then could in theory put all of the contents of
 those types inside Box's and make the memory-moving a lot cheaper?
 - looks like TypeMapper copying is expensive, should update to use Rc<TypeMapper> instead
